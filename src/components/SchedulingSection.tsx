@@ -2,25 +2,35 @@ import React, { useState } from 'react';
 import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { format, isWeekend, isBefore, startOfDay, addHours, setHours, setMinutes, setSeconds, setMilliseconds } from 'date-fns';
+import { format, isWeekend, isBefore, startOfDay, addHours, setHours, setMinutes, setSeconds, setMilliseconds, isSaturday, isSunday } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { showSuccess, showError } from '@/utils/toast';
 import { Clock, UserCheck } from 'lucide-react';
 
-// Horários disponíveis (9h às 18h, intervalos de 1h)
-const generateTimeSlots = () => {
+// Horários de Atendimento: M-F: 18h-22h | S-S: 10h-22h (slots de 1h)
+const generateTimeSlots = (date: Date) => {
   const slots = [];
-  for (let hour = 9; hour < 18; hour++) {
+  let startHour = 0;
+  let endHour = 0;
+
+  if (isSaturday(date) || isSunday(date)) {
+    startHour = 10;
+    endHour = 22;
+  } else {
+    // Dias de semana (Segunda a Sexta)
+    startHour = 18;
+    endHour = 22;
+  }
+
+  for (let hour = startHour; hour < endHour; hour++) {
     slots.push(format(addHours(startOfDay(new Date()), hour), 'HH:mm'));
   }
   return slots;
 };
 
-const timeSlots = generateTimeSlots();
-
 // Slots fake agendados para prova social
 const fakeBookedSlots = [
-  { day: 'Terça', time: '19:00' }, // Nota: 19:00 está fora do horário de 9h-18h, mas mantendo a premissa do prompt
+  { day: 'Sábado', time: '19:00' }, 
   { day: 'Quinta', time: '20:30' },
 ];
 
@@ -29,8 +39,8 @@ const SchedulingSection = () => {
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
 
   const handleDaySelect = (day: Date | undefined) => {
-    if (day && (isWeekend(day) || isBefore(day, startOfDay(new Date())))) {
-      showError("Por favor, selecione um dia útil futuro.");
+    if (day && isBefore(day, startOfDay(new Date()))) {
+      showError("Por favor, selecione uma data futura.");
       setDate(undefined);
       setSelectedTime(null);
       return;
@@ -59,17 +69,19 @@ const SchedulingSection = () => {
   };
 
   const isDayDisabled = (day: Date) => {
-    return isWeekend(day) || isBefore(day, startOfDay(new Date()));
+    return isBefore(day, startOfDay(new Date()));
   };
+
+  const availableTimeSlots = date ? generateTimeSlots(date) : [];
 
   return (
     <section id="agendamento" className="py-16 md:py-24 bg-white dark:bg-gray-900">
       <div className="container mx-auto px-4 text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900 dark:text-gray-50">
-          Agende Seu Momento de Apoio
+          Agende Seu Momento de Apoio (Plano Premium)
         </h2>
         <p className="text-lg text-gray-600 dark:text-gray-400 mb-12 max-w-3xl mx-auto">
-          Atendimento disponível de segunda a sexta, das 9h às 18h.
+          Selecione um horário dentro do nosso SLA de atendimento.
         </p>
 
         <div className="flex flex-col lg:flex-row justify-center gap-8">
@@ -119,20 +131,25 @@ const SchedulingSection = () => {
                 2. Escolha o Horário
               </CardTitle>
               <div className="grid grid-cols-3 gap-3 max-h-64 overflow-y-auto p-2 border rounded-lg bg-verde-agua-50 dark:bg-gray-800">
-                {timeSlots.map((time) => (
-                  <Button
-                    key={time}
-                    variant={selectedTime === time ? 'default' : 'outline'}
-                    onClick={() => setSelectedTime(time)}
-                    disabled={!date}
-                    className={selectedTime === time 
-                      ? 'bg-verde-agua-500 hover:bg-verde-agua-600 text-white shadow-md' 
-                      : 'border-verde-agua-300 text-verde-agua-700 hover:bg-verde-agua-100 dark:border-verde-agua-700 dark:text-verde-agua-300 dark:hover:bg-verde-agua-900'
-                    }
-                  >
-                    {time}
-                  </Button>
-                ))}
+                {availableTimeSlots.length > 0 ? (
+                  availableTimeSlots.map((time) => (
+                    <Button
+                      key={time}
+                      variant={selectedTime === time ? 'default' : 'outline'}
+                      onClick={() => setSelectedTime(time)}
+                      className={selectedTime === time 
+                        ? 'bg-verde-agua-500 hover:bg-verde-agua-600 text-white shadow-md' 
+                        : 'border-verde-agua-300 text-verde-agua-700 hover:bg-verde-agua-100 dark:border-verde-agua-700 dark:text-verde-agua-300 dark:hover:bg-verde-agua-900'
+                      }
+                    >
+                      {time}
+                    </Button>
+                  ))
+                ) : (
+                  <p className="col-span-3 text-center text-sm text-gray-500 p-4">
+                    Selecione uma data para ver os horários disponíveis.
+                  </p>
+                )}
               </div>
               
               <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">

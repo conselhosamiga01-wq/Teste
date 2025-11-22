@@ -1,16 +1,17 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Check, Star } from 'lucide-react';
+import { Check, Clock, DollarSign, Mail, MessageSquare, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 const packages = [
   {
-    name: "Bate-Papo Único",
-    price: "R$ 9,99", // Preço atualizado
-    duration: "Sessão de 60 minutos",
+    name: "Plano Básico",
+    price: "R$ 10,00",
+    duration: "Sessão Única",
     features: [
+      "10 Perguntas & Respostas (P&R)",
+      "30 minutos de Chat em Tempo Real",
       "Foco em uma questão específica",
-      "Suporte imediato",
       "Confidencialidade total",
     ],
     highlight: false,
@@ -18,32 +19,32 @@ const packages = [
     href: "#",
   },
   {
-    name: "Pacote Mensal",
-    price: "R$ 299",
-    duration: "4 Sessões de 60 minutos",
+    name: "Plano PREMIUM",
+    price: "R$ 24,99",
+    duration: "Acompanhamento Curto",
     features: [
-      "Acompanhamento contínuo",
-      "Prioridade no agendamento",
-      "Suporte via texto (limitado)",
-      "Economia de 15%",
+      "40 Perguntas & Respostas (P&R)",
+      "1 hora de Chat em Tempo Real",
+      "Agenda em Tempo Real (Agendamento)",
+      "Extensão: +5 P&R e +20 min por R$ 5,00",
     ],
     highlight: true,
-    cta: "Contratar Agora",
-    href: "#",
+    cta: "Agendar Sessão",
+    href: "#agendamento",
   },
   {
-    name: "Acompanhamento Premium",
-    price: "R$ 699",
-    duration: "8 Sessões + Suporte Ilimitado",
+    name: "Plano ULTRA (Carta)",
+    price: "R$ 49,99",
+    duration: "Formato Escrito",
     features: [
-      "Suporte 24/7 via chat",
-      "Sessões de 90 minutos",
-      "Plano de ação personalizado",
-      "Acesso a workshops exclusivos",
+      "Formato Carta (P&R longas)",
+      "10 Respostas detalhadas",
+      "Resposta garantida em até 12 horas",
+      "Extensão: +10 Cartas por R$ 20,00",
     ],
     highlight: false,
-    cta: "Agendar Sessão",
-    href: "#agendamento", // Link para a seção de agendamento
+    cta: "Contratar Agora",
+    href: "#",
   },
 ];
 
@@ -72,7 +73,7 @@ const PackagesSection = () => {
                 {pkg.highlight && (
                   <Badge className="mb-4 w-fit mx-auto bg-pessego-suave-500 hover:bg-pessego-suave-600 text-white text-sm px-4 py-1 flex items-center rounded-full">
                     <Star className="w-4 h-4 mr-1 fill-white" />
-                    Mais Vendido
+                    Mais Flexível
                   </Badge>
                 )}
                 <CardTitle className="text-3xl font-extrabold text-verde-agua-700 dark:text-verde-agua-300">
@@ -110,6 +111,43 @@ const PackagesSection = () => {
               </CardFooter>
             </Card>
           ))}
+        </div>
+
+        {/* Regras de Funcionamento e Transparência */}
+        <div className="mt-16 max-w-4xl mx-auto text-left space-y-8">
+          <Card className="p-6 bg-verde-agua-50 dark:bg-gray-800 border-2 border-verde-agua-300">
+            <CardTitle className="text-2xl font-bold text-verde-agua-700 dark:text-verde-agua-300 mb-4 flex items-center">
+              <Clock className="w-6 h-6 mr-2" />
+              Horários e Regras de Atendimento
+            </CardTitle>
+            <CardContent className="p-0 space-y-3 text-gray-700 dark:text-gray-300">
+              <p>
+                <span className="font-semibold">Atendimento Online (Chat):</span>
+                <ul className="list-disc list-inside ml-4 mt-1 space-y-1">
+                  <li>Segunda a Sexta: 18:00h às 22:00h</li>
+                  <li>Sábado e Domingo: 10:00h às 22:00h</li>
+                </ul>
+              </p>
+              <p className="font-semibold text-pessego-suave-700 dark:text-pessego-suave-300">
+                Regra de Contagem: O tempo do pacote só é contado quando a Conselheira está online e respondendo ativamente.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="p-6 bg-pessego-suave-50 dark:bg-gray-800 border-2 border-pessego-suave-300">
+            <CardTitle className="text-2xl font-bold text-pessego-suave-700 dark:text-pessego-suave-300 mb-4 flex items-center">
+              <DollarSign className="w-6 h-6 mr-2" />
+              Transparência Financeira
+            </CardTitle>
+            <CardContent className="p-0 text-gray-700 dark:text-gray-300">
+              <p>
+                Pagamentos via Cartão de Crédito estão sujeitos a um acréscimo de 3,99% sobre o valor total do pacote + R$ 0,39 por transação, referente às taxas da operadora.
+              </p>
+              <p className="mt-4 text-sm italic">
+                *O processo de compra exige a aceitação do Termo de Confidencialidade e Boas Práticas antes do pagamento.
+              </p>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>

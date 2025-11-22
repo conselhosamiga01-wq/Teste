@@ -39,7 +39,7 @@ const ChatInterface: React.FC = () => {
         <div className="flex items-center space-x-2 text-sm text-verde-agua-800 dark:text-verde-agua-200">
           <Lock className="w-4 h-4 flex-shrink-0" />
           <p className="font-medium">
-            Seu chat é criptografado e 100% anônimo. Seu histórico é apagado após 30 dias.
+            Seu chat é criptografado e 100% anônimo.
           </p>
         </div>
       </CardHeader>

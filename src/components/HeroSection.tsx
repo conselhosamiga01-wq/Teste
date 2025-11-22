@@ -11,14 +11,14 @@ const HeroSection = () => {
           <span className="text-verde-agua-600 dark:text-verde-agua-400">Seu Espaço Livre de Julgamentos.</span>
         </h1>
         <p className="text-xl md:text-2xl mb-10 text-gray-600 dark:text-gray-400 max-w-4xl mx-auto font-light">
-          Encontre suporte empático e neutro para questões de relacionamento, carreira ou simplesmente para desabafar. Sua privacidade é nossa prioridade máxima.
+          Conselhos sinceros, sem julgamento, com o toque de empatia que só uma pessoa real pode dar.
         </p>
         <a href="#servicos">
           <Button 
             size="lg" 
             className="bg-verde-agua-500 hover:bg-verde-agua-600 text-white text-xl px-10 py-7 shadow-xl transition-transform transform hover:scale-[1.02] rounded-full"
           >
-            Conheça os Pacotes
+            Ver Pacotes e Regras
             <ArrowRight className="w-5 h-5 ml-3" />
           </Button>
         </a>
