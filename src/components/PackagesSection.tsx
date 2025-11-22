@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge';
 const packages = [
   {
     name: "Bate-Papo Único",
-    price: "R$ 89",
+    price: "R$ 9,99", // Preço atualizado
     duration: "Sessão de 60 minutos",
     features: [
       "Foco em uma questão específica",
@@ -14,6 +14,8 @@ const packages = [
       "Confidencialidade total",
     ],
     highlight: false,
+    cta: "Contratar Agora",
+    href: "#",
   },
   {
     name: "Pacote Mensal",
@@ -26,6 +28,8 @@ const packages = [
       "Economia de 15%",
     ],
     highlight: true,
+    cta: "Contratar Agora",
+    href: "#",
   },
   {
     name: "Acompanhamento Premium",
@@ -38,6 +42,8 @@ const packages = [
       "Acesso a workshops exclusivos",
     ],
     highlight: false,
+    cta: "Agendar Sessão",
+    href: "#agendamento", // Link para a seção de agendamento
   },
 ];
 
@@ -90,15 +96,17 @@ const PackagesSection = () => {
               </CardContent>
 
               <CardFooter className="p-0 mt-10">
-                <Button 
-                  className={`w-full text-lg py-6 rounded-lg ${
-                    pkg.highlight 
-                      ? 'bg-verde-agua-500 hover:bg-verde-agua-600 text-white shadow-md' 
-                      : 'bg-pessego-suave-500 hover:bg-pessego-suave-600 text-white'
-                  }`}
-                >
-                  Contratar Agora
-                </Button>
+                <a href={pkg.href} className="w-full">
+                  <Button 
+                    className={`w-full text-lg py-6 rounded-lg ${
+                      pkg.highlight 
+                        ? 'bg-verde-agua-500 hover:bg-verde-agua-600 text-white shadow-md' 
+                        : 'bg-pessego-suave-500 hover:bg-pessego-suave-600 text-white'
+                    }`}
+                  >
+                    {pkg.cta}
+                  </Button>
+                </a>
               </CardFooter>
             </Card>
           ))}

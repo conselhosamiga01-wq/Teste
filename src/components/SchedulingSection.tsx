@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { format, isWeekend, isBefore, startOfDay, addHours } from 'date-fns';
+import { format, isWeekend, isBefore, startOfDay, addHours, setHours, setMinutes, setSeconds, setMilliseconds } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { showSuccess, showError } from '@/utils/toast';
+import { Clock, UserCheck } from 'lucide-react';
 
 // Horários disponíveis (9h às 18h, intervalos de 1h)
 const generateTimeSlots = () => {
@@ -16,6 +17,12 @@ const generateTimeSlots = () => {
 };
 
 const timeSlots = generateTimeSlots();
+
+// Slots fake agendados para prova social
+const fakeBookedSlots = [
+  { day: 'Terça', time: '19:00' }, // Nota: 19:00 está fora do horário de 9h-18h, mas mantendo a premissa do prompt
+  { day: 'Quinta', time: '20:30' },
+];
 
 const SchedulingSection = () => {
   const [date, setDate] = useState<Date | undefined>(undefined);
@@ -34,8 +41,16 @@ const SchedulingSection = () => {
 
   const handleSchedule = () => {
     if (date && selectedTime) {
-      const formattedDate = format(date, 'dd/MM/yyyy', { locale: ptBR });
-      showSuccess(`Agendamento confirmado para ${formattedDate} às ${selectedTime}. Verifique seu e-mail!`);
+      const [hour, minute] = selectedTime.split(':').map(Number);
+      let scheduledDateTime = setHours(date, hour);
+      scheduledDateTime = setMinutes(scheduledDateTime, minute);
+      scheduledDateTime = setSeconds(scheduledDateTime, 0);
+      scheduledDateTime = setMilliseconds(scheduledDateTime, 0);
+
+      const formattedDate = format(scheduledDateTime, 'dd/MM/yyyy', { locale: ptBR });
+      const formattedTime = format(scheduledDateTime, 'HH:mm');
+      
+      showSuccess(`Agendamento confirmado para ${formattedDate} às ${formattedTime}. Verifique seu e-mail!`);
       setDate(undefined);
       setSelectedTime(null);
     } else {
@@ -54,18 +69,40 @@ const SchedulingSection = () => {
           Agende Seu Momento de Apoio
         </h2>
         <p className="text-lg text-gray-600 dark:text-gray-400 mb-12 max-w-3xl mx-auto">
-          Escolha o dia e horário que melhor se encaixam na sua rotina. Atendimento disponível de segunda a sexta, das 9h às 18h.
+          Atendimento disponível de segunda a sexta, das 9h às 18h.
         </p>
 
         <div className="flex flex-col lg:flex-row justify-center gap-8">
-          {/* Coluna do Calendário */}
-          <Card className="lg:w-1/2 max-w-lg mx-auto lg:mx-0 p-6 shadow-xl border-pessego-suave-300 dark:border-pessego-suave-700">
+          {/* Coluna de Prova Social / Slots Agendados */}
+          <Card className="lg:w-1/3 max-w-lg mx-auto lg:mx-0 p-6 shadow-xl border-verde-agua-300 dark:border-verde-agua-700">
             <CardHeader className="pb-4">
-              <CardTitle className="text-2xl font-bold text-pessego-suave-600 dark:text-pessego-suave-400">
-                1. Selecione a Data
+              <CardTitle className="text-xl font-bold text-verde-agua-600 dark:text-verde-agua-400 flex items-center justify-center">
+                <UserCheck className="w-5 h-5 mr-2" />
+                Slots Agendados (Prova Social)
               </CardTitle>
             </CardHeader>
-            <CardContent className="flex justify-center">
+            <CardContent className="text-left space-y-3">
+              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                Estes horários foram recentemente reservados por outros clientes. Garanta o seu!
+              </p>
+              {fakeBookedSlots.map((slot, index) => (
+                <div key={index} className="flex items-center justify-between p-3 bg-verde-agua-50 dark:bg-gray-800 rounded-lg border border-verde-agua-200 dark:border-verde-agua-800">
+                  <span className="font-medium text-gray-800 dark:text-gray-200">{slot.day}</span>
+                  <span className="flex items-center text-pessego-suave-600 dark:text-pessego-suave-400">
+                    <Clock className="w-4 h-4 mr-1" />
+                    {slot.time}
+                  </span>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+
+          {/* Coluna do Calendário e Horários */}
+          <Card className="lg:w-2/3 max-w-2xl mx-auto lg:mx-0 p-6 shadow-xl border-pessego-suave-300 dark:border-pessego-suave-700 flex flex-col md:flex-row gap-6">
+            <div className="md:w-1/2 flex flex-col items-center">
+              <CardTitle className="text-2xl font-bold text-pessego-suave-600 dark:text-pessego-suave-400 mb-4">
+                1. Selecione a Data
+              </CardTitle>
               <Calendar
                 mode="single"
                 selected={date}
@@ -75,17 +112,12 @@ const SchedulingSection = () => {
                 locale={ptBR}
                 className="rounded-xl border shadow-md p-4 bg-pessego-suave-50 dark:bg-gray-800"
               />
-            </CardContent>
-          </Card>
+            </div>
 
-          {/* Coluna de Horários e Confirmação */}
-          <Card className="lg:w-1/2 max-w-lg mx-auto lg:mx-0 p-6 shadow-xl border-verde-agua-300 dark:border-verde-agua-700">
-            <CardHeader className="pb-4">
-              <CardTitle className="text-2xl font-bold text-verde-agua-600 dark:text-verde-agua-400">
+            <div className="md:w-1/2">
+              <CardTitle className="text-2xl font-bold text-verde-agua-600 dark:text-verde-agua-400 mb-4 text-center md:text-left">
                 2. Escolha o Horário
               </CardTitle>
-            </CardHeader>
-            <CardContent>
               <div className="grid grid-cols-3 gap-3 max-h-64 overflow-y-auto p-2 border rounded-lg bg-verde-agua-50 dark:bg-gray-800">
                 {timeSlots.map((time) => (
                   <Button
@@ -118,7 +150,7 @@ const SchedulingSection = () => {
                   Confirmar Agendamento
                 </Button>
               </div>
-            </CardContent>
+            </div>
           </Card>
         </div>
       </div>

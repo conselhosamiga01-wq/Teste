@@ -3,6 +3,7 @@ import HeroSection from "@/components/HeroSection";
 import CredibilitySection from "@/components/CredibilitySection";
 import PackagesSection from "@/components/PackagesSection";
 import SchedulingSection from "@/components/SchedulingSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import ChatInterface from "@/components/ChatInterface";
 import { MadeWithDyad } from "@/components/made-with-dyad";
 import { useAuthStatus } from "@/hooks/use-auth-status";
@@ -37,8 +38,10 @@ const Index = () => {
             <HeroSection />
             <CredibilitySection />
             <Separator className="my-8 bg-pessego-suave-200 dark:bg-gray-700" />
-            <PackagesSection />
+            <TestimonialsSection />
             <Separator className="my-8 bg-verde-agua-200 dark:bg-gray-700" />
+            <PackagesSection />
+            <Separator className="my-8 bg-pessego-suave-200 dark:bg-gray-700" />
             <SchedulingSection />
           </>
         )}
