@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge';
 const packages = [
   {
     name: "Bate-Papo Único",
-    price: "R$ 9,99", // Preço atualizado
+    price: "R$ 89",
     duration: "Sessão de 60 minutos",
     features: [
       "Foco em uma questão específica",
