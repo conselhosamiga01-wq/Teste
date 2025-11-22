@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase'; // Assumindo que o Supabase foi configurado em src/lib/supabase.ts
+import { supabase } from '../lib/supabase';
 
 interface AuthStatus {
   isAuthenticated: boolean;
@@ -15,6 +15,18 @@ export const useAuthStatus = (): AuthStatus => {
   });
 
   useEffect(() => {
+    if (!supabase || !supabase.auth || typeof supabase.auth.getUser !== 'function') {
+      // Se o cliente não estiver inicializado (e.g., variáveis de ambiente faltando), 
+      // o supabase pode ser undefined ou incompleto.
+      console.warn("Supabase client is not fully initialized. Skipping auth check.");
+      setStatus({
+        isAuthenticated: false,
+        isLoading: false,
+        user: null,
+      });
+      return;
+    }
+
     const checkUser = async () => {
       try {
         const { data: { user } } = await supabase.auth.getUser();

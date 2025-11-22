@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { LogOut, Menu, X } from 'lucide-react';
 import AuthModal from './AuthModal';
 import { useAuthStatus } from '@/hooks/use-auth-status';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '../lib/supabase';
 import { showSuccess, showError } from '@/utils/toast';
 import { useIsMobile } from '@/hooks/use-mobile';
 
@@ -24,6 +24,7 @@ const Header = () => {
 
   const handleLogout = async () => {
     try {
+      if (!supabase) throw new Error("Supabase client not initialized.");
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
       showSuccess('Você saiu com segurança.');
