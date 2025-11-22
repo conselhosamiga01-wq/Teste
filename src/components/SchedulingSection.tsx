@@ -59,9 +59,9 @@ const SchedulingSection = () => {
 
         <div className="flex flex-col lg:flex-row justify-center gap-8">
           {/* Coluna do Calendário */}
-          <Card className="lg:w-1/2 max-w-lg mx-auto lg:mx-0 p-4 shadow-xl border-pessego-suave-300">
-            <CardHeader>
-              <CardTitle className="text-2xl text-pessego-suave-600">
+          <Card className="lg:w-1/2 max-w-lg mx-auto lg:mx-0 p-6 shadow-xl border-pessego-suave-300 dark:border-pessego-suave-700">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-2xl font-bold text-pessego-suave-600 dark:text-pessego-suave-400">
                 1. Selecione a Data
               </CardTitle>
             </CardHeader>
@@ -73,35 +73,38 @@ const SchedulingSection = () => {
                 disabled={isDayDisabled}
                 initialFocus
                 locale={ptBR}
-                className="rounded-md border shadow"
+                className="rounded-xl border shadow-md p-4 bg-pessego-suave-50 dark:bg-gray-800"
               />
             </CardContent>
           </Card>
 
           {/* Coluna de Horários e Confirmação */}
-          <Card className="lg:w-1/2 max-w-lg mx-auto lg:mx-0 p-4 shadow-xl border-verde-agua-300">
-            <CardHeader>
-              <CardTitle className="text-2xl text-verde-agua-600">
+          <Card className="lg:w-1/2 max-w-lg mx-auto lg:mx-0 p-6 shadow-xl border-verde-agua-300 dark:border-verde-agua-700">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-2xl font-bold text-verde-agua-600 dark:text-verde-agua-400">
                 2. Escolha o Horário
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-3 gap-3 max-h-64 overflow-y-auto p-2">
+              <div className="grid grid-cols-3 gap-3 max-h-64 overflow-y-auto p-2 border rounded-lg bg-verde-agua-50 dark:bg-gray-800">
                 {timeSlots.map((time) => (
                   <Button
                     key={time}
                     variant={selectedTime === time ? 'default' : 'outline'}
                     onClick={() => setSelectedTime(time)}
                     disabled={!date}
-                    className={selectedTime === time ? 'bg-verde-agua-500 hover:bg-verde-agua-600 text-white' : 'border-verde-agua-300 text-verde-agua-700 hover:bg-verde-agua-50'}
+                    className={selectedTime === time 
+                      ? 'bg-verde-agua-500 hover:bg-verde-agua-600 text-white shadow-md' 
+                      : 'border-verde-agua-300 text-verde-agua-700 hover:bg-verde-agua-100 dark:border-verde-agua-700 dark:text-verde-agua-300 dark:hover:bg-verde-agua-900'
+                    }
                   >
                     {time}
                   </Button>
                 ))}
               </div>
               
-              <div className="mt-8 pt-4 border-t border-gray-100 dark:border-gray-800">
-                <p className="text-lg font-semibold mb-4">
+              <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <p className="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200">
                   {date && selectedTime 
                     ? `Confirmar: ${format(date, 'EEEE, dd/MM', { locale: ptBR })} às ${selectedTime}`
                     : 'Selecione data e horário para confirmar.'
@@ -110,7 +113,7 @@ const SchedulingSection = () => {
                 <Button 
                   onClick={handleSchedule} 
                   disabled={!date || !selectedTime}
-                  className="w-full bg-pessego-suave-500 hover:bg-pessego-suave-600 text-white text-lg"
+                  className="w-full bg-pessego-suave-500 hover:bg-pessego-suave-600 text-white text-lg py-6 rounded-lg shadow-md"
                 >
                   Confirmar Agendamento
                 </Button>

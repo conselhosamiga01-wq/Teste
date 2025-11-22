@@ -56,7 +56,7 @@ const PackagesSection = () => {
           {packages.map((pkg, index) => (
             <Card 
               key={index} 
-              className={`flex flex-col justify-between p-6 transition-all duration-300 ${
+              className={`flex flex-col justify-between p-8 transition-all duration-300 ${
                 pkg.highlight 
                   ? 'border-4 border-verde-agua-500 shadow-2xl scale-[1.05] bg-white dark:bg-gray-800' 
                   : 'border-2 border-gray-200 dark:border-gray-700 hover:shadow-lg'
@@ -64,36 +64,36 @@ const PackagesSection = () => {
             >
               <CardHeader className="p-0 mb-6">
                 {pkg.highlight && (
-                  <Badge className="mb-3 w-fit mx-auto bg-pessego-suave-500 hover:bg-pessego-suave-600 text-white flex items-center">
+                  <Badge className="mb-4 w-fit mx-auto bg-pessego-suave-500 hover:bg-pessego-suave-600 text-white text-sm px-4 py-1 flex items-center rounded-full">
                     <Star className="w-4 h-4 mr-1 fill-white" />
                     Mais Vendido
                   </Badge>
                 )}
-                <CardTitle className="text-3xl font-bold text-verde-agua-700 dark:text-verde-agua-300">
+                <CardTitle className="text-3xl font-extrabold text-verde-agua-700 dark:text-verde-agua-300">
                   {pkg.name}
                 </CardTitle>
-                <CardDescription className="text-4xl font-extrabold mt-2 text-gray-900 dark:text-gray-50">
+                <CardDescription className="text-5xl font-extrabold mt-4 text-gray-900 dark:text-gray-50">
                   {pkg.price}
                 </CardDescription>
-                <p className="text-sm text-gray-500 dark:text-gray-400">{pkg.duration}</p>
+                <p className="text-md text-gray-500 dark:text-gray-400 mt-1">{pkg.duration}</p>
               </CardHeader>
               
               <CardContent className="p-0 flex-grow">
-                <ul className="space-y-3 text-left">
+                <ul className="space-y-4 text-left mt-4">
                   {pkg.features.map((feature, i) => (
                     <li key={i} className="flex items-start text-gray-700 dark:text-gray-300">
                       <Check className="w-5 h-5 text-verde-agua-500 mr-3 mt-1 flex-shrink-0" />
-                      <span>{feature}</span>
+                      <span className="text-base">{feature}</span>
                     </li>
                   ))}
                 </ul>
               </CardContent>
 
-              <CardFooter className="p-0 mt-8">
+              <CardFooter className="p-0 mt-10">
                 <Button 
-                  className={`w-full text-lg ${
+                  className={`w-full text-lg py-6 rounded-lg ${
                     pkg.highlight 
-                      ? 'bg-verde-agua-500 hover:bg-verde-agua-600 text-white' 
+                      ? 'bg-verde-agua-500 hover:bg-verde-agua-600 text-white shadow-md' 
                       : 'bg-pessego-suave-500 hover:bg-pessego-suave-600 text-white'
                   }`}
                 >
