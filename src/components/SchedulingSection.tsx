@@ -2,20 +2,32 @@ import React, { useState } from 'react';
 import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { format, isWeekend, isBefore, startOfDay, addHours } from 'date-fns';
+import { format, isWeekend, isBefore, startOfDay, addHours, nextDay, setHours, setMinutes, getDay } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { showSuccess, showError } from '@/utils/toast';
 
-// Horários disponíveis (9h às 18h, intervalos de 1h)
+// Horários disponíveis (9h às 21h, intervalos de 1h)
 const generateTimeSlots = () => {
   const slots = [];
-  for (let hour = 9; hour < 18; hour++) {
-    slots.push(format(addHours(startOfDay(new Date()), hour), 'HH:mm'));
+  for (let hour = 9; hour <= 21; hour++) {
+    // Adiciona slots de hora cheia
+    slots.push(format(setMinutes(setHours(startOfDay(new Date()), hour), 0), 'HH:mm'));
+    // Adiciona slots de meia hora (se for antes das 21h)
+    if (hour < 21) {
+        slots.push(format(setMinutes(setHours(startOfDay(new Date()), hour), 30), 'HH:mm'));
+    }
   }
-  return slots;
+  return slots.filter(time => time !== '21:30'); // Remove 21:30 se gerado
 };
 
 const timeSlots = generateTimeSlots();
+
+// Slots fake agendados (Terça 19:00, Quinta 20:30)
+// 2 = Terça-feira, 4 = Quinta-feira (0=Dom, 1=Seg, ..., 6=Sáb)
+const bookedSlots = [
+    { dayOfWeek: 2, time: '19:00' }, // Terça 19:00
+    { dayOfWeek: 4, time: '20:30' }, // Quinta 20:30
+];
 
 const SchedulingSection = () => {
   const [date, setDate] = useState<Date | undefined>(undefined);
@@ -44,7 +56,18 @@ const SchedulingSection = () => {
   };
 
   const isDayDisabled = (day: Date) => {
+    // Desabilita fins de semana e dias passados
     return isWeekend(day) || isBefore(day, startOfDay(new Date()));
+  };
+
+  const isTimeSlotBooked = (time: string) => {
+    if (!date) return false;
+    
+    const dayOfWeek = getDay(date);
+    
+    return bookedSlots.some(slot => 
+        slot.dayOfWeek === dayOfWeek && slot.time === time
+    );
   };
 
   return (
@@ -54,7 +77,7 @@ const SchedulingSection = () => {
           Agende Seu Momento de Apoio
         </h2>
         <p className="text-lg text-gray-600 dark:text-gray-400 mb-12 max-w-3xl mx-auto">
-          Escolha o dia e horário que melhor se encaixam na sua rotina. Atendimento disponível de segunda a sexta, das 9h às 18h.
+          Escolha o dia e horário que melhor se encaixam na sua rotina. Atendimento disponível de segunda a sexta, das 9h às 21h.
         </p>
 
         <div className="flex flex-col lg:flex-row justify-center gap-8">
@@ -87,20 +110,27 @@ const SchedulingSection = () => {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-3 gap-3 max-h-64 overflow-y-auto p-2 border rounded-lg bg-verde-agua-50 dark:bg-gray-800">
-                {timeSlots.map((time) => (
-                  <Button
-                    key={time}
-                    variant={selectedTime === time ? 'default' : 'outline'}
-                    onClick={() => setSelectedTime(time)}
-                    disabled={!date}
-                    className={selectedTime === time 
-                      ? 'bg-verde-agua-500 hover:bg-verde-agua-600 text-white shadow-md' 
-                      : 'border-verde-agua-300 text-verde-agua-700 hover:bg-verde-agua-100 dark:border-verde-agua-700 dark:text-verde-agua-300 dark:hover:bg-verde-agua-900'
-                    }
-                  >
-                    {time}
-                  </Button>
-                ))}
+                {timeSlots.map((time) => {
+                    const isBooked = isTimeSlotBooked(time);
+                    return (
+                        <Button
+                            key={time}
+                            variant={selectedTime === time ? 'default' : 'outline'}
+                            onClick={() => setSelectedTime(time)}
+                            disabled={!date || isBooked}
+                            className={
+                                isBooked
+                                ? 'bg-gray-300 text-gray-600 cursor-not-allowed opacity-70'
+                                : selectedTime === time 
+                                    ? 'bg-verde-agua-500 hover:bg-verde-agua-600 text-white shadow-md' 
+                                    : 'border-verde-agua-300 text-verde-agua-700 hover:bg-verde-agua-100 dark:border-verde-agua-700 dark:text-verde-agua-300 dark:hover:bg-verde-agua-900'
+                            }
+                        >
+                            {time}
+                            {isBooked && <span className="ml-1 text-xs">(Lotado)</span>}
+                        </Button>
+                    );
+                })}
               </div>
               
               <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
@@ -112,7 +142,7 @@ const SchedulingSection = () => {
                 </p>
                 <Button 
                   onClick={handleSchedule} 
-                  disabled={!date || !selectedTime}
+                  disabled={!date || !selectedTime || isTimeSlotBooked(selectedTime || '')}
                   className="w-full bg-pessego-suave-500 hover:bg-pessego-suave-600 text-white text-lg py-6 rounded-lg shadow-md"
                 >
                   Confirmar Agendamento

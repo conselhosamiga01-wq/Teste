@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import CredibilitySection from "@/components/CredibilitySection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import PackagesSection from "@/components/PackagesSection";
 import SchedulingSection from "@/components/SchedulingSection";
 import ChatInterface from "@/components/ChatInterface";
@@ -36,6 +37,8 @@ const Index = () => {
           <>
             <HeroSection />
             <CredibilitySection />
+            <Separator className="my-8 bg-pessego-suave-200 dark:bg-gray-700" />
+            <TestimonialsSection />
             <Separator className="my-8 bg-pessego-suave-200 dark:bg-gray-700" />
             <PackagesSection />
             <Separator className="my-8 bg-verde-agua-200 dark:bg-gray-700" />
