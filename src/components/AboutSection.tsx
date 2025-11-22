@@ -9,7 +9,7 @@ const AboutSection = () => {
           Uma Amiga Para Te Ouvir
         </h2>
         <p className="text-lg text-gray-600 dark:text-gray-400 mb-12 max-w-3xl mx-auto text-center">
-          Conheça a pessoa real que irá te ouvir sem julgamentos e com total sigilo.
+          Cansado de respostas prontas? Diga adeus aos robôs. Eu sou a amiga real, com ética profissional, pronta para te ouvir sem julgamentos e com sigilo garantido.
         </p>
 
         <div className="max-w-4xl mx-auto">
