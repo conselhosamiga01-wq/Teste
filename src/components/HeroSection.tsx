@@ -6,12 +6,12 @@ const HeroSection = () => {
     <section className="py-24 md:py-40 bg-pessego-suave-50 dark:bg-gray-950 text-center">
       <div className="container mx-auto px-4">
         <h1 className="text-5xl md:text-7xl font-extrabold mb-6 text-gray-900 dark:text-gray-50 tracking-tight leading-snug">
-          Apoio Profissional, Confidencial.
+          Seu Canal de Desabafo Sincero e Conselhos em Sigilo
           <br className="hidden sm:inline" /> 
-          <span className="text-verde-agua-600 dark:text-verde-agua-400">Seu Espaço Livre de Julgamentos.</span>
+          <span className="text-verde-agua-600 dark:text-verde-agua-400">Um Espaço 100% Anônimo.</span>
         </h1>
         <p className="text-xl md:text-2xl mb-10 text-gray-600 dark:text-gray-400 max-w-4xl mx-auto font-light">
-          Conselhos sinceros, sem julgamento, com o toque de empatia que só uma pessoa real pode dar.
+          Um espaço 100% anônimo para compartilhar, planejar e receber apoio com a ética profissional de uma advogada.
         </p>
         <a href="#servicos">
           <Button 
