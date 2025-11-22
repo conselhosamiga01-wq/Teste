@@ -27,6 +27,15 @@ const AboutSection = () => {
             </CardContent>
           </Card>
           
+          {/* Nova Imagem Adicionada */}
+          <div className="mt-12 mb-12">
+            <img 
+              src="/about-grid.png" 
+              alt="Serviços de apoio, confidencialidade e ética profissional" 
+              className="w-full h-auto rounded-xl shadow-2xl object-cover"
+            />
+          </div>
+
           <LegalDisclaimer />
         </div>
       </div>
